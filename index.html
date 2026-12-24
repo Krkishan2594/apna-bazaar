@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Apna Bazaar - Online shopping">
+<title>Apna Bazaar | Online Shopping</title>
+<style>
+:root{--green:#087f5b;--dark:#12372a;--light:#f3f8f5;--orange:#ff9f1c}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:#1d2924;background:#f7f8f7}
+header{background:white;position:sticky;top:0;z-index:5;box-shadow:0 2px 12px #0001}
+.top{max-width:1100px;margin:auto;padding:14px 18px;display:flex;align-items:center;gap:16px;justify-content:space-between;flex-wrap:wrap}
+.logo{font-size:24px;font-weight:800;color:var(--green)}.logo span{color:var(--orange)}
+.search{flex:1;min-width:180px;max-width:480px;display:flex}.search input{width:100%;padding:12px;border:1px solid #d7dfda;border-radius:9px 0 0 9px;font-size:15px}.search button{border:0;background:var(--green);color:white;padding:0 17px;border-radius:0 9px 9px 0}
+button{cursor:pointer}.cartbtn,.loginbtn{border:0;border-radius:9px;padding:11px 14px;font-weight:700}.cartbtn{background:#e6f4ed;color:var(--green)}.loginbtn{background:var(--dark);color:white}
+nav{background:var(--green);color:white;padding:10px 18px}nav div{max-width:1100px;margin:auto;display:flex;gap:22px;overflow:auto}nav a{color:white;text-decoration:none;white-space:nowrap;font-size:14px}
+main{max-width:1100px;margin:22px auto;padding:0 18px}
+.hero{background:linear-gradient(110deg,#075c43,#11966c);border-radius:18px;padding:34px;color:white;display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:210px}.hero h1{font-size:clamp(28px,5vw,44px);margin:0 0 10px}.hero p{font-size:17px;margin:0 0 18px}.hero .cta{display:inline-block;background:var(--orange);color:#17231d;padding:12px 18px;border-radius:8px;text-decoration:none;font-weight:bold}.hero .emoji{font-size:80px}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:28px 0 14px}.sectionhead h2{margin:0;font-size:23px}.muted{color:#66736c;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.product{background:white;border:1px solid #e8ece9;border-radius:13px;padding:14px;box-shadow:0 3px 10px #00000008}.photo{height:115px;border-radius:10px;background:var(--light);display:grid;place-items:center;font-size:53px}.product h3{font-size:16px;margin:12px 0 5px}.price{font-weight:800;color:var(--green);font-size:18px}.old{font-size:12px;color:#89938d;text-decoration:line-through;margin-left:5px}.product button{width:100%;margin-top:11px;border:0;background:var(--green);color:white;padding:10px;border-radius:8px;font-weight:bold}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}.feature{background:white;padding:16px;border-radius:12px;text-align:center}.feature b{display:block;margin:7px}
+footer{background:#12372a;color:#e8f4ed;margin-top:35px;padding:25px 18px;text-align:center;font-size:14px}
+.modal{display:none;position:fixed;inset:0;background:#0008;z-index:10;align-items:center;justify-content:center;padding:15px}.panel{background:white;border-radius:15px;padding:20px;width:min(440px,100%);max-height:85vh;overflow:auto}.panelhead{display:flex;justify-content:space-between;align-items:center}.close{border:0;background:#eee;border-radius:7px;padding:7px 10px}.cartrow{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #eee}.checkout{width:100%;padding:12px;background:var(--green);color:white;border:0;border-radius:9px;font-weight:bold;margin-top:12px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.hero .emoji{font-size:55px}.features{grid-template-columns:1fr}.top{gap:10px}.logo{font-size:21px}}
+@media(max-width:380px){.grid{gap:9px}.product{padding:9px}.photo{height:90px}}
+</style>
+</head>
+<body>
+<header><div class="top">
+  <div class="logo">Apna <span>Bazaar</span></div>
+  <div class="search"><input id="search" placeholder="सामान खोजें..." aria-label="Search products"><button onclick="renderProducts()">खोजें</button></div>
+  <button class="loginbtn" onclick="showLogin()">Login</button>
+  <button class="cartbtn" onclick="openCart()">🛒 Cart (<span id="count">0</span>)</button>
+</div></header>
+<nav><div><a href="#">होम</a><a href="#products">सभी प्रोडक्ट</a><a href="#offers">ऑफर</a><a href="#footer">Contact</a></div></nav>
+<main>
+<section class="hero"><div><h1>Apna Bazaar में आपका स्वागत है!</h1><p>आपकी रोज़मर्रा की खरीदारी, अब आसान और सुविधाजनक।</p><a class="cta" href="#products">अभी खरीदारी करें</a></div><div class="emoji">🛍️</div></section>
+<div class="features"><div class="feature">🚚<b>पूरे भारत में डिलीवरी</b><span class="muted">डिलीवरी उपलब्धता पिनकोड पर निर्भर</span></div><div class="feature">🔒<b>सुरक्षित खरीदारी</b><span class="muted">सुरक्षित ऑर्डर अनुभव</span></div><div class="feature">💬<b>ग्राहक सहायता</b><span class="muted">सहायता के लिए संपर्क करें</span></div></div>
+<section id="products"><div class="sectionhead"><h2>लोकप्रिय प्रोडक्ट</h2><span class="muted">डेमो कैटलॉग</span></div><div class="grid" id="productGrid"></div></section>
+</main>
+<footer id="footer"><b>Apna Bazaar</b><p>आपकी अपनी ऑनलाइन शॉपिंग वेबसाइट</p><span>© <span id="year"></span> Apna Bazaar. All rights reserved.</span><p class="muted" style="color:#c4d8ce">नोट: यह शुरुआती HTML डेमो है। असली ऑर्डर, भुगतान, Google Login और एडमिन पैनल के लिए सर्वर/सेवा सेटअप जोड़ना होगा।</p></footer>
+<div class="modal" id="cartModal"><div class="panel"><div class="panelhead"><h2>आपका Cart</h2><button class="close" onclick="closeModal('cartModal')">✕</button></div><div id="cartItems"></div><h3 id="total">कुल: ₹0</h3><button class="checkout" onclick="alert('ऑर्डर चालू करने के लिए पहले backend और payment/WhatsApp details जोड़ें।')">Checkout</button></div></div>
+<div class="modal" id="loginModal"><div class="panel"><div class="panelhead"><h2>Login / Account</h2><button class="close" onclick="closeModal('loginModal')">✕</button></div><p>Google Login जोड़ने के लिए Firebase या Google OAuth की configuration जरूरी है।</p><button class="checkout" onclick="alert('Google Sign-In अभी demo है। Firebase configuration जोड़ने के बाद चालू होगा।')">Continue with Google</button></div></div>
+<script>
+const products=[
+ {id:1,name:"चावल (5 kg)",price:320,emoji:"🍚"},
+ {id:2,name:"सरसों तेल (1 L)",price:155,emoji:"🫙"},
+ {id:3,name:"दाल (1 kg)",price:125,emoji:"🫘"},
+ {id:4,name:"चीनी (1 kg)",price:48,emoji:"🧂"},
+ {id:5,name:"नमकीन पैक",price:35,emoji:"🥨"},
+ {id:6,name:"बिस्कुट पैक",price:30,emoji:"🍪"},
+ {id:7,name:"साबुन",price:42,emoji:"🧼"},
+ {id:8,name:"चाय (250 g)",price:115,emoji:"🍵"}
+];
+let cart=JSON.parse(localStorage.getItem("apnaBazaarCart")||"{}");
+function renderProducts(){let q=document.getElementById("search").value.toLowerCase();let list=products.filter(p=>p.name.toLowerCase().includes(q));document.getElementById("productGrid").innerHTML=list.map(p=>`<article class="product"><div class="photo">${p.emoji}</div><h3>${p.name}</h3><div class="price">₹${p.price}</div><button onclick="add(${p.id})">कार्ट में जोड़ें</button></article>`).join("")||"<p>कोई प्रोडक्ट नहीं मिला।</p>";}
+function add(id){cart[id]=(cart[id]||0)+1;save();alert("प्रोडक्ट कार्ट में जोड़ दिया गया।")}
+function save(){localStorage.setItem("apnaBazaarCart",JSON.stringify(cart));document.getElementById("count").textContent=Object.values(cart).reduce((a,b)=>a+b,0)}
+function openCart(){let rows=Object.entries(cart).filter(([id,n])=>n>0);let total=0;document.getElementById("cartItems").innerHTML=rows.map(([id,n])=>{let p=products.find(x=>x.id==id);total+=p.price*n;return `<div class="cartrow"><span>${p.name} × ${n}</span><b>₹${p.price*n}</b></div>`}).join("")||"<p>आपका Cart खाली है।</p>";document.getElementById("total").textContent="कुल: ₹"+total;document.getElementById("cartModal").style.display="flex"}
+function showLogin(){document.getElementById("loginModal").style.display="flex"}
+function closeModal(id){document.getElementById(id).style.display="none"}
+document.getElementById("year").textContent=new Date().getFullYear();save();renderProducts();
+</script>
+</body></html>
