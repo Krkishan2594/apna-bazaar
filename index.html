@@ -61,4 +61,45 @@ function showLogin(){document.getElementById("loginModal").style.display="flex"}
 function closeModal(id){document.getElementById(id).style.display="none"}
 document.getElementById("year").textContent=new Date().getFullYear();save();renderProducts();
 </script>
+  <script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+import {
+  getAuth,
+  GoogleAuthProvider,
+  signInWithPopup,
+  onAuthStateChanged,
+  signOut
+} from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCy0NTs9GdK0fYo1TAYqzmEndzpE1PRG8s",
+  authDomain: "apna-bazaar-bihar.firebaseapp.com",
+  projectId: "apna-bazaar-bihar",
+  storageBucket: "apna-bazaar-bihar.firebasestorage.app",
+  messagingSenderId: "316683741898",
+  appId: "1:316683741898:web:74e6b43f4b6e915d966233",
+  measurementId: "G-4GSZETTFZ6"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const provider = new GoogleAuthProvider();
+
+window.apnaBazaarGoogleLogin = async function () {
+  try {
+    const result = await signInWithPopup(auth, provider);
+    alert("स्वागत है " + result.user.displayName);
+  } catch (error) {
+    alert("Login Error: " + error.message);
+  }
+};
+
+window.apnaBazaarLogout = function () {
+  return signOut(auth);
+};
+
+onAuthStateChanged(auth, user => {
+  console.log(user ? "Google Login सफल" : "यूजर लॉगिन नहीं है");
+});
+</script>
 </body></html>
